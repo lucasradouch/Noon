@@ -2,65 +2,76 @@
 
 Noon is a folder backup scheduling tool for macOS.
 
-## Overview
+[lucasradouch.com/noon](https://lucasradouch.com/noon)
 
-Noon is a macOS application that helps you schedule and manage backups of your important files and folders. With an intuitive interface and reliable scheduling system, Noon makes it easy to keep your data safe.
+## System Requirements
 
-### Features
+* Apple Silicon or Intel Mac
+* macOS 12.4 or later
 
-- Schedule automatic backups
-- Manual backup triggers
-- Backup status monitoring
-- Detailed logging
-- Minimal, distraction-free interface
+## Installation
 
-## Getting Started
+Download [Noon.zip](https://github.com/lucasradouch/Noon/releases/latest/download/Noon.zip).
 
-### Installation
+The zip is not signed with an Apple certificate. Unzip it, move Noon to the Applications folder, then right-click Noon and choose Open the first time.
 
-1. Download [Noon.zip](https://github.com/lucasradouch/Noon/releases/latest/download/Noon.zip)
-2. Unzip it and move Noon to the Applications folder
-3. The zip is not signed with an Apple certificate. Right-click Noon and choose Open the first time
-4. Grant notifications if you want them
+## How to Use Noon
 
-### Usage
+Noon lives in the menu bar. Click the icon and choose Settings to open the window. The same menu lists each backup so you can run one without opening the window.
 
-1. Add backup locations
-2. Set backup schedule
-3. Monitor backup status
-4. Check logs for details
+The icon flashes while a backup is running, green when it finishes, and red when it fails.
 
-### Troubleshooting
+### Adding a Backup
 
-If you encounter issues:
+1. Open Settings from the menu bar
+2. On the Backups tab, click the plus button
+3. Give the backup a name
+4. Choose a source folder and a destination folder
+5. Choose Manual, Daily, or Weekly
+6. For a weekly backup, choose the day
+7. Click Save
 
-1. Check the Log tab for detailed error messages
-2. Verify source/destination permissions
-3. Ensure paths are correct
-4. Check backup schedule settings
-5. Restart Noon or your Mac if needed
+Both folders have to already be there. Noon will not create the destination. If a drive is unplugged, that backup goes Offline and nothing is written.
 
-### Uninstallation
+The copy is placed inside the destination as a folder named after the source, with `(Noon Backup)` on the end. That folder is kept in sync with the source, so files you remove from the source are removed from the backup folder too.
 
-To uninstall Noon:
-1. Quit the app
-2. Remove it from Login Items if configured
-3. Move the app to trash
+Drag a row to change its order. Use the circular arrow to run it now, the gear to edit it, and the minus button to delete it.
 
-## Community
+### Status
 
-### Contribute
+Each backup has a light and a label:
 
-Interested in contributing? Have suggestions or found a bug? Please:
-- Report issues on GitHub
-- Share interesting use cases
-- Suggest new features
+* Yellow, Ready. The backup folder does not match the source yet.
+* Green, Backed Up. The backup folder matches the source.
+* Red, Offline. The source or destination is not available.
+* Blue, Running. A backup is in progress.
 
-All contributions are welcome under the official Noon LICENSE.
+### Log
 
-### Contact
+The Log tab lists recent runs. Clear removes the list. Noon keeps the latest 300 lines.
 
-Lucas Radouch
+### Settings
 
-𝕏 - [@lucasradouch](https://x.com/lucasradouch)  
-Email - [dev@lucasradouch.com](mailto:dev@lucasradouch.com)
+* Profile. Import or export the backup list as a file.
+* Open at Login. Launch Noon when you sign in. If macOS needs approval, use the System Settings button.
+* Notifications. Turn on Show Notifications. If macOS has not allowed them yet, use the System Settings button.
+* Sound. Glass when a backup finishes, Basso when it fails.
+
+## Troubleshooting
+
+1. Check the Log tab for the message from the last run
+2. Confirm the source folder is still readable and the destination folder is still writable
+3. If the destination is an external disk, connect it before the scheduled time
+4. Quit Noon and open it again
+
+## Uninstallation
+
+1. Quit Noon
+2. Remove it from Login Items if you added it
+3. Move Noon to the Trash
+
+Noon is released under the [MIT License](LICENSE).
+
+Lucas Radouch  
+[@lucasradouch](https://x.com/lucasradouch)  
+[dev@lucasradouch.com](mailto:dev@lucasradouch.com)
